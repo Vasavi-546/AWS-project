@@ -56,6 +56,6 @@ This architecture eliminates the need to manage servers, making it scalable, cos
     "userid": "1",
     "name": "vasavi",
     "email": "vasavi@gmail.com",
-    "mobile: "9132783339",
+    "mobile": "9132783339",
     "Degree": "Masters in computer science"
   }
