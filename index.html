@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vasavi AWS Web App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+        header {
+            background: #0073bb;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            padding: 30px;
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #0073bb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #005f99;
+        }
+        #apiResult {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e8f0fe;
+            border-left: 4px solid #0073bb;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Vasavi AWS Web App</h1>
+    <p>Static Frontend on S3 + CloudFront, Backend via Lambda/API Gateway</p>
+</header>
+
+<main>
+    <h2>About This App</h2>
+    <p>This is a fully working web app hosted on AWS. It fetches data from Lambda functions through API Gateway and displays it below.</p>
+
+    <h2>Fetch API Data</h2>
+    <button onclick="fetchAPI()">Get Message from Lambda</button>
+    <div id="apiResult">API response will appear here.</div>
+</main>
+
+<script>
+    // Your actual API Gateway endpoint
+    const apiURL = "https://7fyxv9fpm5.execute-api.us-east-2.amazonaws.com/prod/user";
+
+    async function fetchAPI() {
+        const resultDiv = document.getElementById("apiResult");
+        resultDiv.innerHTML = "Fetching data...";
+        try {
+            const response = await fetch(apiURL);
+            const data = await response.json();
+            resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        } catch (err) {
+            resultDiv.innerHTML = `<span style="color:red">Error: ${err.message}</span>`;
+        }
+    }
+</script>
+
+</body>
+</html>
+
